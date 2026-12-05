@@ -1,12 +1,9 @@
+-- Grounded in assetmesh-gate (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def assetmesh_gateUnitCostWei : Nat := 100000
+def assetmesh_gateMaxCap : Nat := 10000
+def assetmesh_gateDecimals : Nat := 18
+inductive AssetmeshGateErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
